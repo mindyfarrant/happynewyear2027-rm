@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;0,800&display=swap" rel="stylesheet">
 <style>:root{color-scheme:dark}html,body{margin:0;height:100%;overflow:hidden;background:#02040a}canvas{display:block;width:100%;height:100%}#b{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));white-space:nowrap;padding:12px 22px;border-radius:30px;border:1px solid #c9a45c;background:#0b1426cc;color:#fff1d0;font:600 italic 16px "Playfair Display",serif}#b[hidden]{display:none}</style></head>
 <body><canvas id="c" aria-label="Pertunjukan kembang api Happy New Year 2027, ketuk untuk mengulang"></canvas>
-<button id="b">Ketuk untuk menyalakan suara</button>
+<button id="b">Tap untuk menyalakan suara</button>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d'),fx=document.createElement('canvas'),f=fx.getContext('2d');
 let W,H,S,HZ,stars,lights,text=[],t0=performance.now(),mindy=[],br,AC,out,noise,prev=0;
@@ -23,7 +23,7 @@ function sample(lines,fine){const o=document.createElement('canvas');o.width=W;o
  for(let y=0;y<H;y+=step)for(let X=0;X<W;X+=step)if(d[(y*W+X)*4+3]>128)pts.push({x:X+(R()-.5)*step*.5,y:y+(R()-.5)*step*.5,p:R(),z:R()*2-1});return pts}
 function makeText(){const u=Math.min(Math.min(W*.9,H*.8)/5.2,H*.11),I='italic 600 #px "Playfair Display",serif';
  text=sample([['Happy New Year',I,u*.8,H*.14],['2027','800 #px "Playfair Display",serif',u*1.7,H*.25]]);
- mindy=sample([['Your best year',I,u*.68,H*.355],['is yet',I,u*.68,H*.405],['to come.',I,u*.68,H*.455]],Math.max(2,Math.round(u/34)))}
+ mindy=sample([['Your best year',I,u*.68,H*.355],['is yet',I,u*.68,H*.405],['to come',I,u*.68,H*.455]],Math.max(2,Math.round(u/34)))}
 function clockGeo(){const r=Math.min(W*.085,H*.042),hw=r*1.22,cx=Math.max(hw*1.5,W*.19),cy=H*.625,sd=hw*1.05,k=.3;
  return{r,hw,cx,cy,sd,k,faces:[[1,0,0,1,cx,cy],[sd/(2*hw),k*sd/(2*hw),0,1,cx+hw+sd/2,cy+k*sd/2]]}}
 function makeBridge(){br=document.createElement('canvas');br.width=W;br.height=H;const g=br.getContext('2d'),u=Math.max(1,W/500),C=clockGeo(),{r,hw,cx,cy,sd,k}=C;
